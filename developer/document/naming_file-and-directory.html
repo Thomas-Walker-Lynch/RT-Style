@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>File and directory naming in Harmony</title>
+    <title>File and directory naming conventions</title>
     <script>
       {
         let dirpr_library = null;
@@ -22,52 +22,69 @@
   <body>
     <RT·theme-selector></RT·theme-selector>
     <RT·article>
-      <RT·title
-        author="RT"
-        date="2026-11-12"
-        title="File and directory naming in Harmony">
+      <RT·title 
+        author="RT" 
+        date="2026-12-01" 
+        title="File and directory naming conventions">
       </RT·title>
 
       <RT·TOC level="1"></RT·TOC>
 
-      <h1>Scope</h1>
+      <h1>Where the rules are</h1>
       <p>
-        Harmony's files and directories are named by the rules in RT-Style's <RT·code>naming.html</RT·code>: the separator ladder, demotion where a language reads the name, proper nouns, namespaces, and directories named for a property of their files. This document adds only the names Harmony's layout and build give meaning to.
+        The rules for names are RT culture's, given in RT-Style, in <RT·code>RT-code-format.html</RT·code>; where this document and RT-Style differ, RT-Style is the authority. This document gives how the rules apply to the files and directories of a Harmony project. Harmony's files and directories are program file system objects: their names follow the rules for identifiers.
       </p>
 
-      <h1>Directory</h1>
+      <h1>Words and components</h1>
       <p>
-        Each directory of the skeleton names a property every file in it has:
+        A name is made of components, the most general first, each later one narrowing it: <RT·code>introduction_Harmony</RT·code>, <RT·code>how-to_release</RT·code>, <RT·code>role-and-workflow_product-development</RT·code>.
       </p>
-      <ul>
-        <li>who works with the files, by role: <RT·code>administrator</RT·code>, <RT·code>developer</RT·code>, <RT·code>tester</RT·code>, <RT·code>consumer</RT·code>;</li>
-        <li>how the files came to be: <RT·code>authored</RT·code> files are written by people or by AI, and <RT·code>made</RT·code> files are products of tools;</li>
-        <li>what the files are for: <RT·code>tool</RT·code>, <RT·code>document</RT·code>, <RT·code>experiment</RT·code>, <RT·code>project-dependency</RT·code>;</li>
-        <li>how long they last: <RT·code>scratchpad</RT·code> holds work that the tools make again and that is not kept.</li>
-      </ul>
+      <ol>
+        <li>Within a component, words are joined by a hyphen; components are joined by an underscore. The hyphen binds tighter, so a hyphenated name sits whole inside an underscore compound.</li>
+        <li>A proper noun keeps its own form and capitalization, as a component of its own: <RT·code>Man-In-Grey</RT·code>, <RT·code>RT-Style</RT·code>, <RT·code>Account-Tree</RT·code>.</li>
+        <li>A name says what the file is. <RT·code>Definition.py</RT·code> says nothing, since every Python file defines something.</li>
+        <li>Spaces are not used in program file names.</li>
+      </ol>
 
-      <h1>Namespace source directory</h1>
+      <h2>Where a hyphen is not allowed</h2>
       <p>
-        Each directory in <RT·code>developer/authored</RT·code> holds the source of one namespace, and is named <RT·code>&lt;namespace&gt;.&lt;build tool&gt;</RT·code>. The suffix names the build component that builds it, in <RT·code>developer/tool/build_component</RT·code>: <RT·code>copy</RT·code> stages its files as they are, and <RT·code>make</RT·code> runs Harmony.mk on them. The part before the suffix is the namespace's name. The build passes it to the compiler, which puts it in macro names, so it is written in its demoted form:
-      </p>
-      <ul>
-        <li><RT·code>Account_Tree.copy</RT·code> holds the namespace of the project Account-Tree.</li>
-        <li><RT·code>Man_In_Grey__Gate.make</RT·code> holds the namespace <RT·code>Man-In-Grey_Gate</RT·code>.</li>
-      </ul>
-      <p>
-        The build stages each namespace into <RT·code>scratchpad/made/&lt;namespace&gt;</RT·code>, and promotion copies it to <RT·code>consumer/&lt;namespace&gt;</RT·code>. A directory without a suffix, such as <RT·code>deprecated</RT·code>, is not built.
+        Where a language forbids a hyphen in a name, such as the file name of a module the language imports by that name, the name is demoted: each hyphen becomes an underscore, and each underscore becomes a double underscore, so the demoted form can be turned back. <RT·code>Man-In-Grey_gate</RT·code> becomes <RT·code>Man_In_Grey__gate</RT·code>. The demoted form is used only where the language forces it.
       </p>
 
-      <h1>Property suffix</h1>
+      <h1>Files holding code</h1>
+      <ol>
+        <li>A file that holds a single class has the same base name as that class. A file holding a class of primary importance and auxiliary classes carries the name of the primary class.</li>
+        <li>A module is a namespace. The file named for the namespace alone is its main module, such as <RT·code>Guard.py</RT·code>; a file specific to it carries the namespace before a middle dot, such as <RT·code>Guard·WellFormed.py</RT·code>; an application's files parallel these inside its own namespace, such as <RT·code>EmplaceBio·Guard.py</RT·code>.</li>
+        <li>A directory already sets the namespace for the files in it, so the files inside a project's own directory do not repeat it.</li>
+      </ol>
+
+      <h2>Suffixes</h2>
       <p>
-        The build reads these suffixes on file names:
+        A file is given a further property by a dot suffix before its language's extension, and the build tools read these to know how to process it:
+      </p>
+      <ol>
+        <li><RT·code>.lib.c</RT·code> : library source, compiled to an object file and added to the project's library archive.</li>
+        <li><RT·code>.CLI.c</RT·code> : a program's source, made into a stand-alone executable.</li>
+        <li><RT·code>.kmod.c</RT·code> : kernel module source.</li>
+      </ol>
+
+      <h1>Directories</h1>
+      <ol>
+        <li>A directory's name is a property each file in it has, so it is rarely plural: a directory of tests is named <RT·code>test</RT·code>. The introduction, <RT·code>document/introduction_Harmony.html</RT·code>, gives the order in which properties are preferred: role, provenance, capability, lifecycle, tracking.</li>
+        <li>A directory that is a package follows the convention for namespaces.</li>
+        <li>Source to be built is in <RT·code>developer/authored/&lt;Namespace&gt;.&lt;Tool&gt;</RT·code>, the suffix naming the build component that builds it, such as <RT·code>make</RT·code> for C, or <RT·code>copy</RT·code> for files used as they are.</li>
+        <li><RT·code>authored</RT·code> files were written by people, or by an AI working with them; <RT·code>made</RT·code> files are the products of tools.</li>
+      </ol>
+
+      <h1>Exercises</h1>
+      <h2>Exercise 1: Program file names</h2>
+      <p>
+        Rename the following poorly named files to strictly adhere to the RT naming conventions. Pay close attention to the language culture, the capitalization of acronyms, and the rule for spelling out abbreviations in outer scope identifiers.
       </p>
       <ul>
-        <li><RT·code>.lib.c</RT·code> : a library module, compiled to an object file and added to the project's archive. Its base name is the module's name, and the build defines <RT·code>&lt;namespace&gt;·&lt;module&gt;</RT·code> when compiling it, so the base name is written demoted.</li>
-        <li><RT·code>.CLI.c</RT·code> : a program, compiled and linked into a stand-alone executable of the same base name.</li>
-        <li><RT·code>.kmod.c</RT·code> : the source of a kernel module.</li>
-        <li><RT·code>.mk</RT·code> : makefile text that is included, never run. In a namespace source directory, Harmony.mk reads it after its own defaults and the project's <RT·code>developer/tool/build_component/project.mk</RT·code>, so it has the last say; the build stages it with the namespace's library.</li>
-        <li><RT·code>.init</RT·code> : in <RT·code>shared/project-dependency</RT·code>, a bash fragment that a role's setup sources, to put a dependency on the paths.</li>
+        <li>A C-culture makefile that builds a target library and command line interface: <RT·code>target-lib-cli.mk</RT·code></li>
+        <li>A Lisp-culture source file for an HTML parsing module: <RT·code>html_parser_mod.el</RT·code></li>
+        <li>A C language source file that initializes an HTTP server: <RT·code>init-http-srv.c</RT·code></li>
       </ul>
 
     </RT·article>

@@ -8,7 +8,6 @@ temp.*
 **/scratchpad/*
 !**/scratchpad/.gitignore
 
-
 # Python
 __pycache__/
 *.py[cod]
