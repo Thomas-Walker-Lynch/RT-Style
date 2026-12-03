@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE HTML>
+<Html lang="en">
   <head>
     <meta charset="UTF-8">
     <title>Naming</title>
@@ -72,7 +72,7 @@
         Demotion applies to every identifier in such a language, not only to names that came from elsewhere. That is what makes it reversible: in a C or Python identifier a single underscore always joins words, and a double underscore always joins components. A predicate <RT·code>has_right-neighbor</RT·code> in Lisp is <RT·code>has__right_neighbor</RT·code> in Python, and a path variable <RT·code>dirpa_root</RT·code> is <RT·code>dirpa__root</RT·code>.
       </p>
       <p>
-        A name never begins with a separator. That keeps clear of the names C reserves, those beginning with <RT·code>__</RT·code> or with <RT·code>_</RT·code> and a capital letter, and of Python, which treats a leading <RT·code>__</RT·code> as a request for name mangling. Python's other special names, such as <RT·code>__init__</RT·code>, are the language's own and keep their form. C++ reserves every identifier that contains <RT·code>__</RT·code> anywhere; RT code is not written in C++, and a C++ project would need its own exception.
+        A name does not begin with a separator, with one exception: where a language's own custom marks a name as private by a leading underscore, as Python's does, a private name takes it, as <RT·code>_count_of__unlink</RT·code> does. Otherwise a leading separator is avoided. That keeps clear of the names C reserves, those beginning with <RT·code>__</RT·code> or with <RT·code>_</RT·code> and a capital letter, and of Python, which treats a leading <RT·code>__</RT·code> as a request for name mangling. Python's other special names, such as <RT·code>__init__</RT·code>, are the language's own and keep their form. C++ reserves every identifier that contains <RT·code>__</RT·code> anywhere; RT code is not written in C++, and a C++ project would need its own exception.
       </p>
       <p>
         A variable that passes through the process environment takes the demoted form, since the shell will not accept a hyphen in a variable name, even when the language that sets it would.
@@ -187,6 +187,18 @@
       <p>
         A name in data that some language reads as an identifier takes the demoted form. The table and column names of a database are identifiers of SQL. The names an instruction language defines, its types, formats, variables and operation specifiers, are identifiers of that language, and many are also names in the code that implements it, so they are written as that code writes them: <RT·code>list__instruction</RT·code>, <RT·code>format__open</RT·code>.
       </p>
+
+      <h1>Date and time</h1>
+      <p>
+        Dates and times are written in ISO 8601, in UTC. Where the date and the time are read as two words, as in a log line or a prompt, a space separates them: <RT·code>2026-11-26 02:44:41Z</RT·code>. Where they must be one token, as in a value a program parses, the letter T joins them: <RT·code>2026-11-26T02:44:41Z</RT·code>. A date alone is <RT·code>2026-11-26</RT·code>; when the day is not specified the field is dropped, <RT·code>2026-11</RT·code>.
+      </p>
+      <p>
+        In a file name the colon is left out, since scp and rsync read a colon as the end of a host name, and the parts are joined by the separator ladder: <RT·code>2026-11-26_024441Z</RT·code>, as the archive tool writes them.
+      </p>
+      <p>
+        Some programs are generating a time string with a space after the time and before the timezone. As we always use UTC, except when directly requested by the user otherwise for example when local time is requested, this will always be `Z` or `UTC`. `UTC` is actually preferred, but all of our programs are currently using `Z` I guess out of a sense of nostalgia.
+      </p>
+
 
       <h1>Convention dictated from outside</h1>
       <p>
