@@ -24,7 +24,7 @@
     <RT·article>
       <RT·title 
         author="RT" 
-        date="2026-12-01" 
+        date="2026-12-10" 
         title="File and directory naming conventions">
       </RT·title>
 
@@ -32,7 +32,7 @@
 
       <h1>Where the rules are</h1>
       <p>
-        The rules for names are RT culture's, given in RT-Style, in <RT·code>RT-code-format.html</RT·code>; where this document and RT-Style differ, RT-Style is the authority. This document gives how the rules apply to the files and directories of a Harmony project. Harmony's files and directories are program file system objects: their names follow the rules for identifiers.
+        The rules for names are RT culture's, given in RT-Style, in <RT·code>naming.html</RT·code>, the one authority on how RT names things; where this document and it differ, it is right. This document gives how the rules apply to the files and directories of a Harmony project. Harmony's files and directories are program file system objects: their names follow the rules for identifiers.
       </p>
 
       <h1>Words and components</h1>
@@ -54,7 +54,7 @@
       <h1>Files holding code</h1>
       <ol>
         <li>A file that holds a single class has the same base name as that class. A file holding a class of primary importance and auxiliary classes carries the name of the primary class.</li>
-        <li>A module is a namespace. The file named for the namespace alone is its main module, such as <RT·code>Guard.py</RT·code>; a file specific to it carries the namespace before a middle dot, such as <RT·code>Guard·WellFormed.py</RT·code>; an application's files parallel these inside its own namespace, such as <RT·code>EmplaceBio·Guard.py</RT·code>.</li>
+        <li>A module is a namespace. The file named for the namespace alone is its main module, such as <RT·code>Guard.py</RT·code>; a file specific to it carries the namespace before a middle dot, such as <RT·code>Guard·WellFormed.py</RT·code>; an application's files parallel these inside its own namespace, such as <RT·code>Emplace_Bio·Guard.py</RT·code>.</li>
         <li>A directory already sets the namespace for the files in it, so the files inside a project's own directory do not repeat it.</li>
       </ol>
 
