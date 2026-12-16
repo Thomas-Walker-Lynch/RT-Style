@@ -34,158 +34,198 @@
         This document has been evolving. Consequently there is a body of non-conforming code.  Whenever we run up against it, it is nice to update it.
       </p>
 
-      <h1>Object vs. instance nomenclature</h1>
-      <p>
-        It is too much of an ask to remove the word 'object' from the English language, and then set it aside and give it a esoteric technical meaning. This is why the term is often misused. So we instead talk about an <RT·term>interface</RT·term> as being a set of functions that share one or more state variables. The term <RT·term>instance</RT·term> is then a collection of such state variables and their values sitting in memory. Interface functions are usually grouped within a named container, and state variables are often grouped into a single named data structure.
-      </p>
-      <p>
-        In some languages the instance occurs to the left of a lower dot (period) operator and is referred to as <RT·code>this</RT·code> from inside the interface functions.  In other languages there is a convention where the instance is passed in as the first parameter to interface functions.  There can also be interface functions that are given multiple instances of the same type. Bridge interfaces can be created that are given two instances potentially of different types.
-      </p>
-      <p>
-        Since we have released <RT·term>object</RT·term> from captivity,  a programmer can talk about math objects, as things found in mathematics, and C objects, as things found in the C language, even though they are not instantiated from classes, or might not even be data. For example, the <RT·term>for loop</RT·term> is a C object.
-      </p>
+      <RT·section>
+        <RT·name>Object vs. instance nomenclature</RT·name>
+        <p>
+          It is too much of an ask to remove the word 'object' from the English language, and then set it aside and give it a esoteric technical meaning. This is why the term is often misused. So we instead talk about an <RT·term>interface</RT·term> as being a set of functions that share one or more state variables. The term <RT·term>instance</RT·term> is then a collection of such state variables and their values sitting in memory. Interface functions are usually grouped within a named container, and state variables are often grouped into a single named data structure.
+        </p>
+        <p>
+          In some languages the instance occurs to the left of a lower dot (period) operator and is referred to as <RT·code>this</RT·code> from inside the interface functions.  In other languages there is a convention where the instance is passed in as the first parameter to interface functions.  There can also be interface functions that are given multiple instances of the same type. Bridge interfaces can be created that are given two instances potentially of different types.
+        </p>
+        <p>
+          Since we have released <RT·term>object</RT·term> from captivity,  a programmer can talk about math objects, as things found in mathematics, and C objects, as things found in the C language, even though they are not instantiated from classes, or might not even be data. For example, the <RT·term>for loop</RT·term> is a C object.
+        </p>
+      </RT·section>
 
-      <h1>Identifier name</h1>
-      <p>
-        Identifiers, like every other name, follow <RT·code>naming.html</RT·code>: the separator ladder and its demotion where a language does not accept the hyphen, case, proper nouns and acronyms, namespaces, component order, abbreviation, the term make, and container and type prefixes.
-      </p>
+      <RT·section>
+        <RT·name>Identifier name</RT·name>
+        <p>
+          Identifiers, like every other name, follow <RT·code>naming.html</RT·code>: the separator ladder and its demotion where a language does not accept the hyphen, case, proper nouns and acronyms, namespaces, component order, abbreviation, the term make, and container and type prefixes.
+        </p>
+      </RT·section>
 
-      <h1>Terminology</h1>
+      <RT·section>
+        <RT·name>Terminology</RT·name>
 
-      <h2>Copy,read, write</h2>
-      <p>
-        'read' and 'write', are the two ends of a copy.  When 'this instance' is understood as being one end of the copy, then using 'read' or 'write' makes sense. However, it is generally  better to provide an external copy command. The order of arguments in a copy command are  `read from source value -->  write to destination value` i.e. data flows from left to write.  (This is contrary to an assignment operator, which has data flowing from right to left during a copy.)
-      </p>
+        <RT·section>
+          <RT·name>Copy,read, write</RT·name>
+          <p>
+            'read' and 'write', are the two ends of a copy.  When 'this instance' is understood as being one end of the copy, then using 'read' or 'write' makes sense. However, it is generally  better to provide an external copy command. The order of arguments in a copy command are  `read from source value -->  write to destination value` i.e. data flows from left to write.  (This is contrary to an assignment operator, which has data flowing from right to left during a copy.)
+          </p>
+        </RT·section>
 
-      <h2>Function terminology</h2>
-      <p>
-        Parameters are what give a function its characteristics.  They are typically static.  They are one step away from values that are curried into a function. Parameter variables are given with the function definition, and parameter values are given to the function at run time when it is called.
-      </p>
-      <p>
-        Given argument values can be said to be bound to arguments variables upon call.  
-      </p>
-      <p>
-        Arguments drive the function computation. Conceptually they might change on every separate call, so they are highly dynamic. Argument variables are specified when the function is defined. Argument values are given to the function at call time.
-      </p>
-      <p>
-        Values are said to be <RT·term>given</RT·term> to a function. We don't say a function  <RT·term>takes</RT·term> arguments, as though a call stack could reach into memory and grab values.  We use terms <RT·term>accept</RT·term> and <RT·term>reject</RT·term> of values for guard code. For a function to <RT·term>accept</RT·term> an argument value is to mean that argument value was tested and passed.  As an example, we can say that a square root function only accepts values greater than or equal to zero, or that it <RT·term>rejects</RT·term> negative values.
-      </p>
-      <p>
-        <RT·term>Operators</RT·term> are logically functions by another name. Syntactically infix notation is often used. <RT·term>Operands</RT·term> are arguments given to an operator.
-      </p>
+        <RT·section>
+          <RT·name>Function terminology</RT·name>
+          <p>
+            Parameters are what give a function its characteristics.  They are typically static.  They are one step away from values that are curried into a function. Parameter variables are given with the function definition, and parameter values are given to the function at run time when it is called.
+          </p>
+          <p>
+            Given argument values can be said to be bound to arguments variables upon call.  
+          </p>
+          <p>
+            Arguments drive the function computation. Conceptually they might change on every separate call, so they are highly dynamic. Argument variables are specified when the function is defined. Argument values are given to the function at call time.
+          </p>
+          <p>
+            Values are said to be <RT·term>given</RT·term> to a function. We don't say a function  <RT·term>takes</RT·term> arguments, as though a call stack could reach into memory and grab values.  We use terms <RT·term>accept</RT·term> and <RT·term>reject</RT·term> of values for guard code. For a function to <RT·term>accept</RT·term> an argument value is to mean that argument value was tested and passed.  As an example, we can say that a square root function only accepts values greater than or equal to zero, or that it <RT·term>rejects</RT·term> negative values.
+          </p>
+          <p>
+            <RT·term>Operators</RT·term> are logically functions by another name. Syntactically infix notation is often used. <RT·term>Operands</RT·term> are arguments given to an operator.
+          </p>
+        </RT·section>
+      </RT·section>
 
-      <h1>Comma separated lists</h1>
+      <RT·section>
+        <RT·name>Comma separated lists</RT·name>
 
-      <h2>Horizontal comma list</h2>
-      <p>The comma is preceded by a space and abuts the item it follows.</p>
-      <RT·code>
-        int x ,y ,z;
-      </RT·code>
+        <RT·section>
+          <RT·name>Horizontal comma list</RT·name>
+          <p>The comma is preceded by a space and abuts the item it follows.</p>
+          <RT·code>
+            int x ,y ,z;
+          </RT·code>
+        </RT·section>
 
-      <h2>Vertical comma list</h2>
-      <p>The comma is placed <em>before</em> the item on the new line, aligned with the item's indentation. This applies to all languages, including Python and C.</p>
-      <RT·code>
-        result = some_function(
-          first_argument
-          ,second_argument
-          ,third_argument
-        );
-      </RT·code>
+        <RT·section>
+          <RT·name>Vertical comma list</RT·name>
+          <p>The comma is placed <em>before</em> the item on the new line, aligned with the item's indentation. This applies to all languages, including Python and C.</p>
+          <RT·code>
+            result = some_function(
+              first_argument
+              ,second_argument
+              ,third_argument
+            );
+          </RT·code>
+        </RT·section>
+      </RT·section>
 
-      <h1>Enclosure spacing</h1>
+      <RT·section>
+        <RT·name>Enclosure spacing</RT·name>
 
-      <h2>Single-level enclosures</h2>
-      <p>No space padding inside the enclosure punctuation.</p>
-      <RT·code>
-        if(condition){
-          do_something();
-        }
-      </RT·code>
-
-      <h2>Multi-level enclosures</h2>
-      <p>One space of padding is applied <em>only</em> to the outermost enclosure punctuation.</p> 
-
-      <RT·code>
-        if( f(g(x)) ){
-          do_something();
-        }
-      </RT·code>
-
-      <p>This rule is not applied to function calls in Lisp. For example, the outer parentheses forming a function call receive no padding, even when they contain nested data lists:</p>
-      
-      <RT·code>
-        (cat 'a 'b '( 2 (4 5)))
-      </RT·code>
-
-      <h1>Indentation</h1>
-      <ul>
-        <li>Strictly two spaces per indentation level.</li>
-        <li>Never use tabs.</li>
-        <li>Nest lines under the syntactic element that opened them.</li>
-      </ul>
-      <p>Python enforces indentation syntactically. Use two-space indentation for all Python code, even though four is common in the wider ecosystem.</p>
-
-      <h1>Short stuff</h1>
-
-      <p>Generally if a compound statement fits on a single line in less 40 to 60 characters, put it on the single line. If dropping the containing braces can be done, do that also. As examples, the following forms are preferred over their extended box counterparts:</p>
-  
-      <RT·code>
-        if(x == 0) return 0;
-      </RT·code>
-
-      <RT·code>
-        if(x == 0) return 0;
-        else if(x == 1) return 10;
-        else if(x == 2) return 20;
-      </RT·code>
-
-      <RT·code>
-        while(i<=10){i++; pt++;}
-      </RT·code>
-
-
-      <h1>The CLI vs. work function pattern</h1>
-      <p>
-        To avoid the "String Trap" (where logic is tightly coupled to the terminal and requires string serialization to reuse) executable modules must separate the Command Line Interface from the core logic.
-      </p>
-      <ul>
-        <li><strong>Work Functions:</strong> Implement core logic. They are given and return native instances (ints, lists, paths), never look at <RT·code>sys.argv</RT·code> (or equivalent), and do not depend on being run from a command line.</li>
-        <li><strong>CLI Function:</strong> The bridge between the OS and the Work Function. It is always named <RT·code>CLI()</RT·code>. It parses string arguments into native types, calls the Work Function, formats the output for the user, and translates exceptions into exit codes.</li>
-      </ul>
-
-      <h2>Python application</h2>
-      <p>Put argument parsing and <RT·code>if __name__ == "__main__":</RT·code> in the CLI section. Keep side effects out of import time.</p>
-
-      <h2>Bash application</h2>
-      <p>Bash scripts should start with <RT·code>#!/usr/bin/env bash</RT·code> and <RT·code>set -euo pipefail</RT·code>. RT·style Bash separates a small top-level CLI harness from a set of functions that implement the work. Parse arguments into variables, call a main function with explicit parameters, and avoid relying on global mutable state where possible.</p>
-
-      <h1>C addendum: error handling and ownership</h1>
-      <ul>
-        <li>Functions should document ownership of pointers and lifetimes.</li>
-        <li>Prefer explicit <RT·code>*_count</RT·code> parameters over sentinel values when passing arrays.</li>
-      </ul>
-
-      <h1>Exercises</h1>
-      <h2>Exercise 1: Comma and function call formatting</h2>
-      <p>Reformat the following C code snippet to strictly adhere to the RT code format rules.</p>
-      <RT·code>
-        void my_function(int a, int b, int c) {
-          int result = calculate_value(a, b, c);
-          printf("Result: %d, a: %d, b: %d, c: %d\n", result, a, b, c);
-        }
-      </RT·code>
-
-      <h2>Exercise 2: Multi-level enclosure and short stuff rule</h2>
-      <p>Reformat the following C code snippet to use the multi-level enclosure rule and the short stuff rule.</p>
-      <RT·code>
-        if (check_permissions(user_id, file_path) && is_valid(file_path)) {
-          for (int i = 0; i < 10; i++) {
-            if (i % 2 == 0) {
-              printf("Even: %d\n", i);
+        <RT·section>
+          <RT·name>Single-level enclosures</RT·name>
+          <p>No space padding inside the enclosure punctuation.</p>
+          <RT·code>
+            if(condition){
+              do_something();
             }
-          }
-        }
-      </RT·code>
+          </RT·code>
+        </RT·section>
+
+        <RT·section>
+          <RT·name>Multi-level enclosures</RT·name>
+          <p>One space of padding is applied <em>only</em> to the outermost enclosure punctuation.</p> 
+
+          <RT·code>
+            if( f(g(x)) ){
+              do_something();
+            }
+          </RT·code>
+
+          <p>This rule is not applied to function calls in Lisp. For example, the outer parentheses forming a function call receive no padding, even when they contain nested data lists:</p>
+
+          <RT·code>
+            (cat 'a 'b '( 2 (4 5)))
+          </RT·code>
+        </RT·section>
+      </RT·section>
+
+      <RT·section>
+        <RT·name>Indentation</RT·name>
+        <ul>
+          <li>Strictly two spaces per indentation level.</li>
+          <li>Never use tabs.</li>
+          <li>Nest lines under the syntactic element that opened them.</li>
+        </ul>
+        <p>Python enforces indentation syntactically. Use two-space indentation for all Python code, even though four is common in the wider ecosystem.</p>
+      </RT·section>
+
+      <RT·section>
+        <RT·name>Short stuff</RT·name>
+
+        <p>Generally if a compound statement fits on a single line in less 40 to 60 characters, put it on the single line. If dropping the containing braces can be done, do that also. As examples, the following forms are preferred over their extended box counterparts:</p>
+
+        <RT·code>
+          if(x == 0) return 0;
+        </RT·code>
+
+        <RT·code>
+          if(x == 0) return 0;
+          else if(x == 1) return 10;
+          else if(x == 2) return 20;
+        </RT·code>
+
+        <RT·code>
+          while(i<=10){i++; pt++;}
+        </RT·code>
+      </RT·section>
+
+
+      <RT·section>
+        <RT·name>The CLI vs. work function pattern</RT·name>
+        <p>
+          To avoid the "String Trap" (where logic is tightly coupled to the terminal and requires string serialization to reuse) executable modules must separate the Command Line Interface from the core logic.
+        </p>
+        <ul>
+          <li><strong>Work Functions:</strong> Implement core logic. They are given and return native instances (ints, lists, paths), never look at <RT·code>sys.argv</RT·code> (or equivalent), and do not depend on being run from a command line.</li>
+          <li><strong>CLI Function:</strong> The bridge between the OS and the Work Function. It is always named <RT·code>CLI()</RT·code>. It parses string arguments into native types, calls the Work Function, formats the output for the user, and translates exceptions into exit codes.</li>
+        </ul>
+
+        <RT·section>
+          <RT·name>Python application</RT·name>
+          <p>Put argument parsing and <RT·code>if __name__ == "__main__":</RT·code> in the CLI section. Keep side effects out of import time.</p>
+        </RT·section>
+
+        <RT·section>
+          <RT·name>Bash application</RT·name>
+          <p>Bash scripts should start with <RT·code>#!/usr/bin/env bash</RT·code> and <RT·code>set -euo pipefail</RT·code>. RT·style Bash separates a small top-level CLI harness from a set of functions that implement the work. Parse arguments into variables, call a main function with explicit parameters, and avoid relying on global mutable state where possible.</p>
+        </RT·section>
+      </RT·section>
+
+      <RT·section>
+        <RT·name>C addendum: error handling and ownership</RT·name>
+        <ul>
+          <li>Functions should document ownership of pointers and lifetimes.</li>
+          <li>Prefer explicit <RT·code>*_count</RT·code> parameters over sentinel values when passing arrays.</li>
+        </ul>
+      </RT·section>
+
+      <RT·section>
+        <RT·name>Exercises</RT·name>
+        <RT·section>
+          <RT·name>Exercise 1: Comma and function call formatting</RT·name>
+          <p>Reformat the following C code snippet to strictly adhere to the RT code format rules.</p>
+          <RT·code>
+            void my_function(int a, int b, int c) {
+              int result = calculate_value(a, b, c);
+              printf("Result: %d, a: %d, b: %d, c: %d\n", result, a, b, c);
+            }
+          </RT·code>
+        </RT·section>
+
+        <RT·section>
+          <RT·name>Exercise 2: Multi-level enclosure and short stuff rule</RT·name>
+          <p>Reformat the following C code snippet to use the multi-level enclosure rule and the short stuff rule.</p>
+          <RT·code>
+            if (check_permissions(user_id, file_path) && is_valid(file_path)) {
+              for (int i = 0; i < 10; i++) {
+                if (i % 2 == 0) {
+                  printf("Even: %d\n", i);
+                }
+              }
+            }
+          </RT·code>
+        </RT·section>
+      </RT·section>
 
     </RT·article>
   </body>
