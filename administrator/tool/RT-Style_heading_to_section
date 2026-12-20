@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+# -*- mode: python; coding: utf-8; python-indent-offset: 2; indent-tabs-mode: nil -*-
+"""
+RT-Style_heading_to_section
+
+Converts the headings of an RT Style document, <h1> to <h6> each alone on its
+line, into RT Style sections: <RT·section id="sec-..."> holding <RT·name> and
+everything up to the next heading of the same level or higher, nested by
+level. RT Style's table of contents is built from sections, so a document
+written with heading tags has an empty one.
+
+A file is converted only when it is an RT Style document, one holding
+<RT·article>, and has a heading line inside the article; other HTML, such as
+a test's expected output, is left alone. Lines inside a section are indented
+two spaces per level, the RT·code blocks among them too: RT·code removes the
+common indent of its lines, so the code reads the same. Each id is "sec-"
+and the name's words, lower case, joined with hyphens, made unique in the
+file with a number.
+
+Usage: RT-Style_heading_to_section <command> [file ...]
+       RT-Style_heading_to_section preview <command> [file ...]
+
+  help | -h | --help   print this message (also printed when given no arguments)
+  project              walk the directory tree rooted at $REPO_HOME
+  tree                 walk the directory tree rooted at the current directory
+  local                only the current directory, no subdirectories
+  file <name> ...      only the named .html files
+  preview <command>    print the log of what <command> would do, change nothing
+
+A walk does not enter .git, consumer, scratchpad or a directory reached
+through a symbolic link, such as the project links in
+shared/project-dependency.
+
+Exit status: 0 done, 1 a file could not be converted, 2 wrong arguments.
+"""
+
+import os ,re ,sys
+
+PATTERN__HEADING = re.compile(r'^(\s*)<h([1-6])>(.*)</h\2>\s*$')
+PATTERN__ARTICLE_OPEN = re.compile(r'<RT·article\b')
+PATTERN__ARTICLE_CLOSE = re.compile(r'</RT·article>')
+SET__SKIPPED_DIRECTORY = {".git" ,"consumer" ,"scratchpad"}
+INDENT = "  "
+
+
+def id__of(name ,set__taken):
+  """The section id for a name: 'sec-' and its words, made unique."""
+  text = re.sub(r'<[^>]+>' ,'' ,name)
+  text = re.sub(r'&[a-zA-Z]+;|&#\d+;' ,' ' ,text).lower()
+  slug = "-".join(re.findall(r'[0-9a-z]+' ,text)) or "section"
+  id = "sec-" + slug
+  k = 2
+  while id in set__taken:
+    id = f"sec-{slug}-{k}"
+    k += 1
+  set__taken.add(id)
+  return id
+
+def is__candidate(text):
+  """True when the text is an RT Style document with a heading line inside
+  its article."""
+  match = PATTERN__ARTICLE_OPEN.search(text)
+  if match is None: return False
+  return any(PATTERN__HEADING.match(line) for line in text[match.end():].splitlines())
+
+def text__converted(text):
+  """The document with its headings made into nested sections. Returns
+  (text ,count of heading)."""
+  list_line = text.split("\n")
+  list_out = []
+  list_open = []          # (level ,indent) of each open section, outermost first
+  set__taken = set(re.findall(r'\bid="([^"]+)"' ,text))
+  count = 0
+  is__inside = False
+
+  def close(level_down_to):
+    """Closes each open section of a level at or below level_down_to, putting
+    the closings before any blank lines at the end of the output."""
+    list_blank = []
+    while list_out and list_out[-1].strip() == "":
+      list_blank.append(list_out.pop())
+    while list_open and list_open[-1][0] >= level_down_to:
+      level ,indent = list_open.pop()
+      list_out.append(f"{indent}</RT·section>")
+    list_out.extend(list_blank)
+
+  for line in list_line:
+    if not is__inside:
+      list_out.append(line)
+      if PATTERN__ARTICLE_OPEN.search(line): is__inside = True
+      continue
+    if PATTERN__ARTICLE_CLOSE.search(line):
+      close(1)
+      list_out.append(line)
+      is__inside = False
+      continue
+    match = PATTERN__HEADING.match(line)
+    if match:
+      indent_base ,level ,name = match.group(1) ,int(match.group(2)) ,match.group(3).strip()
+      close(level)
+      indent = indent_base + INDENT * len(list_open)
+      list_out.append(f'{indent}<RT·section id="{id__of(name ,set__taken)}">')
+      list_out.append(f"{indent}{INDENT}<RT·name>{name}</RT·name>")
+      list_open.append((level ,indent))
+      count += 1
+      continue
+    if list_open and line.strip() != "":
+      list_out.append(INDENT * len(list_open) + line)
+    else:
+      list_out.append(line)
+  close(1)
+  return "\n".join(list_out) ,count
+
+def file__convert(filep ,is__preview):
+  """Converts one file. Returns (count of heading ,problem or None)."""
+  try:
+    with open(filep ,encoding="utf-8") as f: text = f.read()
+  except (OSError ,UnicodeDecodeError) as e:
+    return 0 ,str(e)
+  if not is__candidate(text): return 0 ,None
+  text_new ,count = text__converted(text)
+  if not is__preview:
+    filep__temporary = filep + ".heading_to_section"
+    try:
+      with open(filep__temporary ,"w" ,encoding="utf-8") as f: f.write(text_new)
+      os.chmod(filep__temporary ,os.stat(filep).st_mode & 0o7777)
+      os.replace(filep__temporary ,filep)
+    except OSError as e:
+      return 0 ,str(e)
+  return count ,None
+
+def list__file(command ,list_name):
+  """The .html files a command names."""
+  if command == "file": return list_name
+  if command == "local":
+    return sorted(n for n in os.listdir(".") if n.endswith(".html") and os.path.isfile(n))
+  root = os.environ.get("REPO_HOME") if command == "project" else "."
+  list_found = []
+  for dirp ,list_dirn ,list_filen in os.walk(root):
+    list_dirn[:] = sorted(n for n in list_dirn if n not in SET__SKIPPED_DIRECTORY and not os.path.islink(os.path.join(dirp ,n)))
+    list_found += [os.path.join(dirp ,n) for n in sorted(list_filen) if n.endswith(".html")]
+  return list_found
+
+def print_help():
+  print(__doc__.strip())
+
+def CLI(argv=None):
+  argv = sys.argv[1:] if argv is None else argv
+  if not argv or argv[0] in ("help" ,"-h" ,"--help"):
+    print_help()
+    return 0
+  is__preview = argv[0] == "preview"
+  if is__preview: argv = argv[1:]
+  if not argv or argv[0] not in ("project" ,"tree" ,"local" ,"file"):
+    print("RT-Style_heading_to_section: give project, tree, local or file; help for more" ,file=sys.stderr)
+    return 2
+  command ,list_name = argv[0] ,argv[1:]
+  if command == "file" and not list_name:
+    print("RT-Style_heading_to_section: file needs at least one file name" ,file=sys.stderr)
+    return 2
+  if command == "project" and not os.environ.get("REPO_HOME"):
+    print("RT-Style_heading_to_section: project needs $REPO_HOME; take a role on first" ,file=sys.stderr)
+    return 2
+  if command != "file" and list_name:
+    print(f"RT-Style_heading_to_section: {command} takes no file names" ,file=sys.stderr)
+    return 2
+  verb = "would convert" if is__preview else "converted"
+  count_file = 0
+  status = 0
+  for filep in list__file(command ,list_name):
+    count ,problem = file__convert(filep ,is__preview)
+    if problem is not None:
+      print(f"  failed     {filep}: {problem}")
+      status = 1
+    elif count:
+      print(f"  {verb:<14}{filep}   {count} headings")
+      count_file += 1
+  print(f"{count_file} files {verb}")
+  return status
+
+if __name__ == "__main__":
+  sys.exit(CLI())

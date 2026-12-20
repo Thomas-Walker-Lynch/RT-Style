@@ -112,7 +112,7 @@
         <RT·section>
           <RT·name>Administrator</RT·name>
           <p>
-            The administrator keeps the project in step with the Harmony skeleton, maintains the role environments, installs project dependencies, and makes releases. <RT·code>administrator/tool</RT·code> holds the tools for this, among them <RT·code>new-project</RT·code>, <RT·code>skeleton_diff</RT·code>, and <RT·code>archive</RT·code>, which writes an archive of the repository to the scratchpad.
+            The administrator keeps the project in step with the Harmony skeleton, maintains the role environments, installs project dependencies, and makes releases. <RT·code>administrator/tool</RT·code> holds the tools for this, among them <RT·code>new-project</RT·code>, <RT·code>skeleton_diff</RT·code>, <RT·code>archive</RT·code>, which writes an archive of the repository to the scratchpad, and <RT·code>RT-Style_heading_to_section</RT·code>, which makes a document's heading tags into RT Style sections.
           </p>
         </RT·section>
 
@@ -257,7 +257,7 @@
           <li><RT·code>consumer/&lt;namespace&gt;/document/</RT·code> : Documents released with the work product, such as manuals and API references.</li>
         </ul>
         <p>
-          Documents are written in HTML with the RT semantic tags, and formatted by RT-Style, a separate project at <RT·code>https://github.com/Thomas-Walker-Lynch/RT-Style</RT·code>. A document loads RT-Style through a short script block at the top of its head. To write a new document, copy an existing one, keep that block as it is, and type over the contents.
+          Documents are written in HTML with the RT semantic tags, and formatted by RT-Style, a separate project at <RT·code>https://github.com/Thomas-Walker-Lynch/RT-Style</RT·code>. A document loads RT-Style through a short script block at the top of its head. To write a new document, copy an existing one, keep that block as it is, and type over the contents. A division of a document is an <RT·code>&lt;RT·section&gt;</RT·code> holding its <RT·code>&lt;RT·name&gt;</RT·code>, with a subdivision as a section nested inside it. RT-Style numbers the sections and builds the table of contents from them, so a division written with a heading tag, such as <RT·code>&lt;h1&gt;</RT·code>, is left out of both. <RT·code>RT-Style_heading_to_section</RT·code>, in <RT·code>administrator/tool</RT·code>, converts a document written with heading tags.
         </p>
         <p>
           Documents are read in Chrome. With nothing set up, a document loads RT-Style from <RT·code>style.ReasoningTechnology.com</RT·code>. To read without a network connection, or against a local copy of RT-Style, open that copy's <RT·code>Manuscript/setup.html</RT·code> once in Chrome. Chrome then loads RT-Style from it for every local document.
